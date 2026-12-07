@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "watch-any-video": {
+      "type": "http",
+      "url": "https://watchanyvideo.com/api/mcp"
+    }
+  }
+}
