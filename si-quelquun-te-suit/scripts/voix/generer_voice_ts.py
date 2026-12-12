@@ -57,7 +57,7 @@ o = [
     "",
     "export type VoiceLine = {file: string; from: number; dur: number; who: 'narratrice' | 'serveuse' | 'ombre'; text: string};",
     "",
-    "/** 40 répliques (public/voix/higgsfield) : narratrice « Céline », serveuse « Giselle », ombre « Vlad » (grave, lente). */",
+    "/** 40 répliques (public/voix/higgsfield) : narrateur « Andre » (voix d’homme, débit +20), serveuse « Giselle », ombre « Vlad » (grave, lente). */",
     "export const VOICE_LINES: VoiceLine[] = [",
 ]
 for i, (k, t) in enumerate(L):

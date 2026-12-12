@@ -5,7 +5,7 @@ sont ajoutés au dépôt, leurs instructions restent dans leurs propres dossiers
 
 ## Paramètres de l’épisode
 - 1080 × 1920 (9:16), 30 i/s, sans bandes noires. Langue : français.
-- Durée : montage écrit sur 105 s (3 150 « images d’histoire »), **recalé sur la voix off : 126,3 s = 3 790 images**.
+- Durée : montage écrit sur 105 s (3 150 « images d’histoire »), **recalé sur la voix off : 106,9 s = 3 206 images**.
 - Composition principale : `SiQuelquunTeSuit`. Vérification : `TestOmbres10s` (300 images, mêmes composants).
 - Scénario détaillé : `STORYBOARD.md`. Narration : `NARRATION_FR.txt` (texte intégral, aussi utilisé en sous-titres).
 
@@ -40,14 +40,14 @@ sont ajoutés au dépôt, leurs instructions restent dans leurs propres dossiers
 
 ## Voix off
 Voix off **intégrée** : générée avec Higgsfield (modèle Seed Audio), 40 répliques WAV dans `public/voix/higgsfield/`
-(narratrice « Céline », serveuse « Giselle », ombre « Vlad » grave et lente). Prop `voixHiggsfield` (vraie par défaut).
+(narrateur « Andre », voix d’homme, débit réglé à +20 dans Higgsfield, serveuse « Giselle », ombre « Vlad » grave et lente ; pluie volontairement discrète sous la voix). Prop `voixHiggsfield` (vraie par défaut).
 
-Recalage (sans couper de phrase ni accélérer la voix) :
+Recalage (sans couper de phrase ni accélérer la voix après coup) :
 - toute l’animation reste écrite en images d’histoire (`data/timing.ts`, 0–3150) ;
 - `data/voice.ts` (généré) contient la courbe `WARP` [image d’histoire, image réelle], les répliques en images réelles,
   les sous-titres recalés (`SUBTITLE_TIMES`) et le calage des cartes du vote (`VOTE`) ;
-- `lib/warp.ts` : `realAt()` / `storyAt()` / `realRange()` / `useStoryFrame()`. Pente ≤ 1 : seuls les moments calmes
-  ralentissent (arrêt, vitrine, assise, révélation, vote) ; la marche garde sa vitesse ; la pluie suit le temps réel ;
+- `lib/warp.ts` : `realAt()` / `storyAt()` / `realRange()` / `useStoryFrame()`. Pente ≤ 1 : seuls des moments calmes
+  ralentissent (avec la voix actuelle : seulement la révélation, autour du murmure) ; la marche garde sa vitesse ; la pluie suit le temps réel ;
 - pour modifier : ajuster `anchor`/`K` dans `scripts/voix/calage.py`, puis `python3 scripts/voix/calage.py && python3 scripts/voix/generer_voice_ts.py`.
 
 Autre voix (un seul fichier) : le déposer dans `public/voix/`, mettre `voixHiggsfield` à faux et `narrationFile`
