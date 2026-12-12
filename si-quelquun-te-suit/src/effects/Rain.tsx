@@ -1,5 +1,6 @@
 import React, {useMemo} from 'react';
 import {seeded} from '../lib/math';
+import {useRealFrame} from '../lib/warp';
 
 /**
  * Pluie reproductible (graine fixe) : gouttes sur plusieurs profondeurs et
@@ -16,7 +17,9 @@ export const Rain: React.FC<{
 	/** zone du sol où naissent les éclaboussures (y min, y max), en pixels écran */
 	splashBand?: [number, number];
 	tint?: string;
-}> = ({frame, seed = 42, count = 170, width = 1080, height = 1920, slant = 0.16, opacity = 1, splashBand, tint = '#b9cbe6'}) => {
+}> = ({frame: storyFrame, seed = 42, count = 170, width = 1080, height = 1920, slant = 0.16, opacity = 1, splashBand, tint = '#b9cbe6'}) => {
+	// la pluie garde sa vitesse réelle même quand l'histoire est ralentie (recalage voix off)
+	const frame = useRealFrame() ?? storyFrame;
 	const drops = useMemo(() => {
 		const r = seeded(seed);
 		return new Array(count).fill(0).map(() => {

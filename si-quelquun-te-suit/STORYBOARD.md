@@ -1,6 +1,6 @@
 # SI QUELQU’UN TE SUIT… — Partie 1 : L’ombre de trop
 
-Fiction horrifique interactive, sans gore. Français. 1080 × 1920 (9:16), 30 i/s, 105 s = 3 150 images.
+Fiction horrifique interactive, sans gore. Français. 1080 × 1920 (9:16), 30 i/s. Découpage écrit sur 105 s (3 150 images, colonnes ci-dessous) ; **film final recalé sur la voix off : 126,3 s** (les moments calmes sont allongés, voir `CLAUDE.md`).
 Composition principale : `SiQuelquunTeSuit`. Vérification : `TestOmbres10s` (300 images).
 
 Les images indiquées sont **globales** (comme dans `src/data/timing.ts`). Toute modification de timing
@@ -41,8 +41,8 @@ la main est calculée vers le point d’épaule exact de l’héroïne (`heroine
 | 68–75 s | 2040–2249 | 09 Tasse | La serveuse pose **une** tasse (son), se redresse et fixe un point derrière l’épaule de l’héroïne, hors champ. | « Et pour la personne derrière vous ? » |
 | 75–86 s | 2250–2579 | 10 Révélation | Vitre : la silhouette noire se dresse derrière la chaise, sa main se pose sur l’épaule. Plan de côté : la serveuse la voit. Insert sous la table : plus aucune ombre humaine (dernier filet aspiré). | |
 | 86–98 s | 2580–2939 | 11 Merci | Reflet en plan rapproché : la silhouette se penche, yeux pâles. Bref plan extérieur : l’homme est toujours dehors, sans ombre ; par la vitre on voit la silhouette derrière elle. Plan de côté, puis très gros plan des deux visages. | « Merci de m’avoir fait entrer. » « L’homme n’a pas franchi la porte. » « Son ombre, si. » |
-| 98–105 s | 2940–3149 | 12 Vote | Elle reste face à la vitre ; la silhouette bouge à peine. 7 s pour le vote. | TU FAIS QUOI ? A — JE ME RETOURNE / B — JE SURVEILLE LE REFLET / Écris A ou B pour la suite. |
+| 98–105 s | 2940–3149 | 12 Vote | Elle reste face à la vitre ; la silhouette bouge à peine. Vote ≈ 9,4 s dans le film recalé (les quatre phrases du vote durent à elles seules ≈ 9 s). | TU FAIS QUOI ? A — JE ME RETOURNE / B — JE SURVEILLE LE REFLET / Écris A ou B pour la suite. |
 
 ## Son (WAV originaux générés par `scripts/generate-sfx.mjs`)
 Pluie douce (boucle), pas (synchronisés sur les appuis réels), pas lourds de l’inconnu, clochette, tasse,
-froissement, pulsation grave, nappe sombre. Voix off : **à intégrer** (voir `CLAUDE.md`).
+froissement, pulsation grave, nappe sombre. Voix off : **intégrée** (Higgsfield, 40 répliques calées ; serveuse et ombre ont leur propre voix).

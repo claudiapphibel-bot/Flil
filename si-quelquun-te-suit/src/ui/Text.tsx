@@ -176,9 +176,17 @@ export const TitleCard: React.FC<{durationInFrames: number}> = ({durationInFrame
 };
 
 /** Choix final A / B : éléments visuels (pas des boutons). */
-export const ChoiceCards: React.FC<{durationInFrames: number}> = ({durationInFrames}) => {
+export const ChoiceCards: React.FC<{durationInFrames: number; aDelay?: number; bDelay?: number; lineDelay?: number}> = ({
+	durationInFrames,
+	aDelay,
+	bDelay,
+	lineDelay,
+}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
+	const dA = aDelay ?? Math.round(0.7 * fps);
+	const dB = bDelay ?? Math.round(1.1 * fps);
+	const dL = lineDelay ?? 2 * fps;
 	const o = fadeInOut(frame, durationInFrames, 8, 1);
 	const card = (delay: number): React.CSSProperties => ({
 		opacity: interpolate(frame, [delay, delay + 10], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
@@ -209,11 +217,11 @@ export const ChoiceCards: React.FC<{durationInFrames: number}> = ({durationInFra
 		<AbsoluteFill style={{pointerEvents: 'none', fontFamily: FONT}}>
 			<div style={{position: 'absolute', left: SAFE.left, right: SAFE.right, bottom: SAFE.bottom - 60, opacity: o}}>
 				<div style={{textAlign: 'center', fontSize: 92, fontWeight: 900, color: RED, ...outline(14)}}>TU FAIS QUOI ?</div>
-				<div style={card(Math.round(0.7 * fps))}>
+				<div style={card(dA)}>
 					<div style={badge('#ff5a4f')}>A</div>
 					<div style={{color: '#fff', fontSize: 46, fontWeight: 800}}>JE ME RETOURNE</div>
 				</div>
-				<div style={card(Math.round(1.1 * fps))}>
+				<div style={card(dB)}>
 					<div style={badge(GOLD)}>B</div>
 					<div style={{color: '#fff', fontSize: 46, fontWeight: 800}}>JE SURVEILLE LE REFLET</div>
 				</div>
@@ -224,7 +232,7 @@ export const ChoiceCards: React.FC<{durationInFrames: number}> = ({durationInFra
 						fontSize: 42,
 						fontWeight: 800,
 						color: '#fff',
-						opacity: interpolate(frame, [2 * fps, 2 * fps + 10], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
+						opacity: interpolate(frame, [dL, dL + 10], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
 						...outline(10),
 					}}
 				>

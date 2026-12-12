@@ -4,7 +4,8 @@ Instructions propres à ce projet Remotion. Elles ne concernent que cet épisode
 sont ajoutés au dépôt, leurs instructions restent dans leurs propres dossiers.
 
 ## Paramètres de l’épisode
-- 1080 × 1920 (9:16), 30 i/s, 105 s = 3 150 images, sans bandes noires. Langue : français.
+- 1080 × 1920 (9:16), 30 i/s, sans bandes noires. Langue : français.
+- Durée : montage écrit sur 105 s (3 150 « images d’histoire »), **recalé sur la voix off : 126,3 s = 3 790 images**.
 - Composition principale : `SiQuelquunTeSuit`. Vérification : `TestOmbres10s` (300 images, mêmes composants).
 - Scénario détaillé : `STORYBOARD.md`. Narration : `NARRATION_FR.txt` (texte intégral, aussi utilisé en sous-titres).
 
@@ -17,6 +18,7 @@ sont ajoutés au dépôt, leurs instructions restent dans leurs propres dossiers
 - Compétences Remotion officielles installées dans `.agents/skills` (liées dans `.claude/skills`) : les consulter avant de coder.
 
 ## Organisation du code (`src/`)
+- `data/voice.ts` : voix off et recalage (généré). `lib/warp.ts` : conversion images d’histoire ↔ images réelles.
 - `data/timing.ts` : scènes, sous-titres (groupes de 3 à 6 mots, 2 lignes max), règles, chorégraphie partagée de la créature.
 - `data/walks.ts` : profils de marche en images globales (servent aussi aux bruits de pas).
 - `lib/walk.ts` : marche « pieds plantés » (pied d’appui fixe, IK des jambes, arrêt calé sur un double appui).
@@ -37,10 +39,16 @@ sont ajoutés au dépôt, leurs instructions restent dans leurs propres dossiers
 - Texte : marges `SAFE` (haut 210, bas 330, droite 130) ; ne jamais couvrir les ombres, la main ou les visages.
 
 ## Voix off
-Aucune piste fournie pour l’instant : **voix off à intégrer**. Pour l’ajouter :
-1. déposer le fichier dans `public/voix/` (ex. `public/voix/narration_fr.wav`) ;
-2. dans Studio, régler la prop `narrationFile` de `SiQuelquunTeSuit` sur `voix/narration_fr.wav`
-   (le composant ne l’ajoute que si le fichier existe réellement) ;
-3. recaler `SCENES` et `SUBTITLES` sur la voix sans couper de phrase ni accélérer la voix,
-   garder environ 7 s pour le vote, et annoncer la nouvelle durée (modifier `durationInFrames` dans `Root.tsx`).
-Ne pas utiliser `speechSynthesis` du navigateur (non exportable).
+Voix off **intégrée** : générée avec Higgsfield (modèle Seed Audio), 40 répliques WAV dans `public/voix/higgsfield/`
+(narratrice « Céline », serveuse « Giselle », ombre « Vlad » grave et lente). Prop `voixHiggsfield` (vraie par défaut).
+
+Recalage (sans couper de phrase ni accélérer la voix) :
+- toute l’animation reste écrite en images d’histoire (`data/timing.ts`, 0–3150) ;
+- `data/voice.ts` (généré) contient la courbe `WARP` [image d’histoire, image réelle], les répliques en images réelles,
+  les sous-titres recalés (`SUBTITLE_TIMES`) et le calage des cartes du vote (`VOTE`) ;
+- `lib/warp.ts` : `realAt()` / `storyAt()` / `realRange()` / `useStoryFrame()`. Pente ≤ 1 : seuls les moments calmes
+  ralentissent (arrêt, vitrine, assise, révélation, vote) ; la marche garde sa vitesse ; la pluie suit le temps réel ;
+- pour modifier : ajuster `anchor`/`K` dans `scripts/voix/calage.py`, puis `python3 scripts/voix/calage.py && python3 scripts/voix/generer_voice_ts.py`.
+
+Autre voix (un seul fichier) : le déposer dans `public/voix/`, mettre `voixHiggsfield` à faux et `narrationFile`
+sur son chemin, puis refaire le calage. Ne pas utiliser `speechSynthesis` du navigateur (non exportable).

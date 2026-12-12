@@ -1,5 +1,6 @@
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill} from 'remotion';
+import {useStoryFrame} from '../lib/warp';
 import {HeroineBody, heroinePose, HeroinePose} from '../characters/Heroine';
 import {Placed} from '../characters/Placed';
 import {SHADOW_INK} from '../characters/ShadowCreature';
@@ -38,7 +39,7 @@ const seatedPose = (g: number, p: Partial<HeroinePose> = {}) =>
 
 /** S06 — 48–54 s : elle entre, prévient la serveuse ; au seuil l'ombre étrangère se superpose. */
 export const S06Entree: React.FC = () => {
-	const g = useCurrentFrame() + SCENES.s06Entree.from;
+	const g = useStoryFrame(SCENES.s06Entree.from);
 	const w = walker(g, WALK.s06);
 	const pl: Placement = {x: WALK.s06.x0, feet: CAFE.floor + 12, scale: 1.05, facing: 1};
 	const settle = Math.max(lerpK(g, [1440, 1450], [1, 0]), lerpK(g, [1530, 1546], [0, 1]));
@@ -97,7 +98,7 @@ export const S06Entree: React.FC = () => {
 
 /** S07 — 54–61 s : elle s'assoit, regarde l'homme à travers la vitre ; il reste dehors et regarde ses pieds. */
 export const S07Assise: React.FC = () => {
-	const g = useCurrentFrame() + SCENES.s07Assise.from;
+	const g = useStoryFrame(SCENES.s07Assise.from);
 	const sit = lerpK(g, [1622, 1656], [0, 1]);
 	const glanceFeet = lerpK(g, [1784, 1796, 1815, 1828], [0, 1, 1, 0.4]);
 	const pose = seatedPose(g, {
@@ -124,7 +125,7 @@ export const S07Assise: React.FC = () => {
 
 /** S08 — 61–68 s : RÈGLE N°3. Une seule ombre sous la chaise (bref double contour), puis soulagement. */
 export const S08Regle3: React.FC = () => {
-	const g = useCurrentFrame() + SCENES.s08Regle3.from;
+	const g = useStoryFrame(SCENES.s08Regle3.from);
 	const insert = g < 1935;
 	const relief = lerpK(g, [1985, 2010], [0, 1]);
 	const pose = seatedPose(g, {
@@ -156,7 +157,7 @@ const cupPos = (g: number): Pt => ({
 
 /** S09 — 68–75 s : la serveuse pose UNE tasse et regarde derrière l'épaule de l'héroïne (hors champ). */
 export const S09Tasse: React.FC = () => {
-	const g = useCurrentFrame() + SCENES.s09Tasse.from;
+	const g = useStoryFrame(SCENES.s09Tasse.from);
 	const cup = cupPos(g);
 	const holding = g < 2100;
 	const release = lerpK(g, [2096, 2116], [0, 1]);
@@ -269,7 +270,7 @@ const SideReveal: React.FC<{g: number; zoom: number}> = ({g, zoom}) => {
 
 /** S10 — 75–86 s : dans la vitre, la silhouette se dresse ; main sur l'épaule ; plus aucune ombre au sol. */
 export const S10Revelation: React.FC = () => {
-	const g = useCurrentFrame() + SCENES.s10Revelation.from;
+	const g = useStoryFrame(SCENES.s10Revelation.from);
 	const {st, pose} = creaturePoseAt(g);
 	if (g < 2430) {
 		return (
@@ -310,7 +311,7 @@ export const S10Revelation: React.FC = () => {
 
 /** S11 — 86–98 s : « Merci de m'avoir fait entrer. » ; l'homme toujours dehors ; « Son ombre, si. » */
 export const S11Merci: React.FC = () => {
-	const g = useCurrentFrame() + SCENES.s11Merci.from;
+	const g = useStoryFrame(SCENES.s11Merci.from);
 	const {st, pose} = creaturePoseAt(g);
 	if (g < 2740 || g >= 2870) {
 		const close = g >= 2870;
@@ -366,7 +367,7 @@ export const S11Merci: React.FC = () => {
 
 /** S12 — 98–105 s : face à la vitre, la silhouette bouge à peine. TU FAIS QUOI ? */
 export const S12Vote: React.FC = () => {
-	const g = useCurrentFrame() + SCENES.s12Vote.from;
+	const g = useStoryFrame(SCENES.s12Vote.from);
 	const {st, pose} = creaturePoseAt(g);
 	return (
 		<AbsoluteFill>

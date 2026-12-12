@@ -1,5 +1,6 @@
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill} from 'remotion';
+import {useStoryFrame} from '../lib/warp';
 import {heroinePose} from '../characters/Heroine';
 import {Placed} from '../characters/Placed';
 import {StrangerBody, strangerPose} from '../characters/Stranger';
@@ -18,7 +19,7 @@ const pick = <T,>(g: number, cuts: [number, T][]): T => {
 
 /** S01 — 0–4 s : chaussures et deux ombres, puis visage inquiet. */
 export const S01Ouverture: React.FC = () => {
-	const g = useCurrentFrame() + SCENES.s01Ouverture.from;
+	const g = useStoryFrame(SCENES.s01Ouverture.from);
 	const w = walker(g, WALK.s01);
 	const kx = shadowFromLamp(w.x, STREET.lampX, 260, 1.4);
 	const pose = heroinePose({
@@ -52,7 +53,7 @@ export const S01Ouverture: React.FC = () => {
 
 /** S02 — 4–16 s : elle marche, ralentit, s'arrête ; deux pas résonnent encore. */
 export const S02Rue: React.FC = () => {
-	const g = useCurrentFrame() + SCENES.s02Rue.from;
+	const g = useStoryFrame(SCENES.s02Rue.from);
 	const w = walker(g, WALK.s02);
 	const settle = lerpK(g, [378, 394], [0, 1]);
 	const flinch = Math.max(lerpK(g, [415, 419, 430], [0, 1, 0]), lerpK(g, [433, 437, 448], [0, 1, 0]));
@@ -90,7 +91,7 @@ export const S02Rue: React.FC = () => {
 
 /** S03 — 16–24 s : dans une vitrine, le reflet de l'homme en manteau gris la fixe. */
 export const S03Vitrine: React.FC = () => {
-	const g = useCurrentFrame() + SCENES.s03Vitrine.from;
+	const g = useStoryFrame(SCENES.s03Vitrine.from);
 	const pose = heroinePose({
 		frame: g,
 		d: 0,
@@ -149,7 +150,7 @@ export const S03Vitrine: React.FC = () => {
 
 /** S04 — 24–38 s : RÈGLE N°1. Deux ombres sous le lampadaire ; l'homme n'en a aucune. */
 export const S04Regle1: React.FC = () => {
-	const g = useCurrentFrame() + SCENES.s04Regle1.from;
+	const g = useStoryFrame(SCENES.s04Regle1.from);
 	const w = walker(g, WALK.s04);
 	const settle = lerpK(g, [802, 818], [0, 1]);
 	const kx = shadowFromLamp(w.x, STREET.lampX, 220, 1.4);
@@ -219,7 +220,7 @@ export const S04Regle1: React.FC = () => {
 
 /** S05 — 38–48 s : RÈGLE N°2. Elle repère le café (serveuse, deux clients) et rejoint l'entrée. */
 export const S05Regle2: React.FC = () => {
-	const g = useCurrentFrame() + SCENES.s05Regle2.from;
+	const g = useStoryFrame(SCENES.s05Regle2.from);
 	const w = walker(g, WALK.s05);
 	const settle = Math.max(lerpK(g, [1140, 1150], [1, 0]), lerpK(g, [1370, 1386], [0, 1]));
 	const sw = walker(g, WALK.s05Stranger);
